@@ -1,0 +1,13 @@
+==============================================================================
+VERIFICAÇÃO COMPLEMENTAR — payload completo schema 3
+Executado em: 2026-12-01T18:37:18-03:00
+Python: C:\Projetos\telemetria\tests_tcc\.venv\Scripts\python.exe
+==============================================================================
+test_complementar_schema3_completo_pela_cadeia_binaria_e_texto (test_complementar_schema3.VerificacaoComplementarSchema3.test_complementar_schema3_completo_pela_cadeia_binaria_e_texto) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.004s
+
+OK
+
+Total executado: 1 | falhas: 0 | erros: 0 | pulados: 0

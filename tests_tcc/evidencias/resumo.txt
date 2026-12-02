@@ -1,0 +1,25 @@
+============================================================
+RESUMO GERAL DA VERIFICAÇÃO — TCC SAMBAQUI
+============================================================
+
+SUÍTES ORIGINAIS:
+  web_dash:          16 aprovados
+  Datalogger:        16 aprovados
+  TransmiterLoRa:     4 aprovados
+  ReceiverLoRa:       7 aprovados
+  DashboardAntenna:   5 aprovados
+  Subtotal:          48 aprovados
+
+VERIFICAÇÃO CONTROLADA DO TCC:
+  TP01–TP05:          5 aprovados
+  Complementar:       1 aprovado
+  Subtotal:           6 aprovados
+
+RESULTADO GERAL:
+  Testes executados: 54
+  Testes aprovados:  54
+  Falhas:             0
+  Erros:              0
+
+RESULTADO FINAL: APROVADO
+============================================================

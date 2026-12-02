@@ -1,0 +1,29 @@
+==============================================================================
+SUÍTE ORIGINAL — web_dash/tests
+Executado em: 2026-12-01T18:37:15-03:00
+Python: C:\Projetos\telemetria\tests_tcc\.venv\Scripts\python.exe
+==============================================================================
+Comando: C:\Projetos\telemetria\tests_tcc\.venv\Scripts\python.exe -m unittest discover -s web_dash/tests -v
+Código de saída: 0
+
+test_all_schemas_share_one_shape (test_webserver_rev_b.RevBWebserverTest.test_all_schemas_share_one_shape) ... ok
+test_binary_decoder_accepts_frame_and_crc_rejects_mutation (test_webserver_rev_b.RevBWebserverTest.test_binary_decoder_accepts_frame_and_crc_rejects_mutation) ... ok
+test_decoder_resets_after_truncated_frame_timeout (test_webserver_rev_b.RevBWebserverTest.test_decoder_resets_after_truncated_frame_timeout) ... ok
+test_kpi_strip_order_is_speed_rpm_motor_temp_soc_gps_lora (test_webserver_rev_b.RevBWebserverTest.test_kpi_strip_order_is_speed_rpm_motor_temp_soc_gps_lora) ... ok
+test_leaflet_assets_use_official_sri_and_map_keeps_user_zoom (test_webserver_rev_b.RevBWebserverTest.test_leaflet_assets_use_official_sri_and_map_keeps_user_zoom) ... ok
+test_legacy_payload_is_supported_without_zero_filling (test_webserver_rev_b.RevBWebserverTest.test_legacy_payload_is_supported_without_zero_filling) ... ok
+test_light_theme_uses_logo_palette_and_kpis (test_webserver_rev_b.RevBWebserverTest.test_light_theme_uses_logo_palette_and_kpis) ... ok
+test_live_preview_contract_is_present (test_webserver_rev_b.RevBWebserverTest.test_live_preview_contract_is_present) ... ok
+test_map_offers_satellite_and_nautical_layers (test_webserver_rev_b.RevBWebserverTest.test_map_offers_satellite_and_nautical_layers) ... ok
+test_map_size_follows_gps_card (test_webserver_rev_b.RevBWebserverTest.test_map_size_follows_gps_card) ... ok
+test_max_payload_accepts_schema_three_frames (test_webserver_rev_b.RevBWebserverTest.test_max_payload_accepts_schema_three_frames) ... ok
+test_receiver_line_and_track_are_bounded (test_webserver_rev_b.RevBWebserverTest.test_receiver_line_and_track_are_bounded) ... ok
+test_schema_three_decodes_every_block_at_spec_offsets (test_webserver_rev_b.RevBWebserverTest.test_schema_three_decodes_every_block_at_spec_offsets) ... ok
+test_schema_three_stale_motor_is_hidden_not_zeroed (test_webserver_rev_b.RevBWebserverTest.test_schema_three_stale_motor_is_hidden_not_zeroed) ... ok
+test_schema_two_exposes_channels_temperatures_and_gps (test_webserver_rev_b.RevBWebserverTest.test_schema_two_exposes_channels_temperatures_and_gps) ... ok
+test_server_start_allows_local_werkzeug (test_webserver_rev_b.RevBWebserverTest.test_server_start_allows_local_werkzeug) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.014s
+
+OK

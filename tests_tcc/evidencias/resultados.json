@@ -1,0 +1,197 @@
+{
+  "gerado_em": "2026-12-01T18:37:18-03:00",
+  "commit": "1e3b0eb36cf4d4dc12e62992680dd35598ba454a",
+  "suites_originais_codigo_saida": {
+    "web_dash": {
+      "codigo_saida": 0,
+      "executados": 16,
+      "aprovados": 16,
+      "falhas": 0,
+      "erros": 0,
+      "reprovados": 0,
+      "pulados": 0
+    },
+    "Datalogger": {
+      "codigo_saida": 0,
+      "executados": 16,
+      "aprovados": 16,
+      "falhas": 0,
+      "erros": 0,
+      "reprovados": 0,
+      "pulados": 0
+    },
+    "TransmiterLoRa": {
+      "codigo_saida": 0,
+      "executados": 4,
+      "aprovados": 4,
+      "falhas": 0,
+      "erros": 0,
+      "reprovados": 0,
+      "pulados": 0
+    },
+    "ReceiverLoRa": {
+      "codigo_saida": 0,
+      "executados": 7,
+      "aprovados": 7,
+      "falhas": 0,
+      "erros": 0,
+      "reprovados": 0,
+      "pulados": 0
+    },
+    "DashboardAntenna": {
+      "codigo_saida": 0,
+      "executados": 5,
+      "aprovados": 5,
+      "falhas": 0,
+      "erros": 0,
+      "reprovados": 0,
+      "pulados": 0
+    }
+  },
+  "casos": {
+    "TP01": {
+      "condicao_de_entrada": "Quadro sintético completo (SOF A5 5A, cabeçalho v1/tipo 0x01/seq 0x1234/len 240, payload schema 3 e CRC16 correto) entregue byte a byte.",
+      "resultado_esperado": "Mensagem aceita e disponibilizada para decodificação.",
+      "situacao": "aprovado",
+      "mensagem": "",
+      "teste": "test_tp01_tp05.TP01QuadroValido.test_tp01_quadro_valido_e_aceito",
+      "observado": {
+        "bytes_do_quadro": 250,
+        "quadros_reconhecidos": 1,
+        "tipo": 1,
+        "sequencia": "0x1234",
+        "payload_identico": true,
+        "crc_errors": 0,
+        "framing_errors": 0,
+        "schema_decodificado": 3,
+        "crc_padrao_123456789": "0x29b1"
+      }
+    },
+    "TP02": {
+      "condicao_de_entrada": "Quadro inicialmente válido com 1 bit alterado no payload (e, em subcaso, no campo de sequência do cabeçalho), sem recalcular o CRC.",
+      "resultado_esperado": "Mensagem rejeitada por divergência de CRC.",
+      "situacao": "aprovado",
+      "mensagem": "",
+      "teste": "test_tp01_tp05.TP02CrcIncorreto.test_tp02_byte_do_payload_alterado_e_rejeitado",
+      "observado": {
+        "posicao_alterada_payload": 28,
+        "byte_original": "0x0",
+        "byte_alterado": "0x1",
+        "quadros_aceitos_payload": 0,
+        "crc_errors_payload": 1,
+        "quadros_aceitos_cabecalho": 0,
+        "crc_errors_cabecalho": 1
+      }
+    },
+    "TP03": {
+      "condicao_de_entrada": "Cabeçalho com len = MAX_PAYLOAD + 1 (245), seguido de 247 bytes de conteúdo; subcaso: linha REV_B_FRAME com len diferente do conteúdo.",
+      "resultado_esperado": "Rejeição por incompatibilidade de comprimento, sem processar o conteúdo.",
+      "situacao": "aprovado",
+      "mensagem": "",
+      "teste": "test_tp01_tp05.TP03ComprimentoInvalido.test_tp03_comprimento_acima_do_limite_e_rejeitado",
+      "observado": {
+        "max_payload": 244,
+        "comprimento_declarado": 245,
+        "framing_errors_apos_cabecalho": 1,
+        "quadros_aceitos": 0,
+        "crc_errors": 0,
+        "proximo_quadro_valido_aceito": [
+          4
+        ],
+        "quadro_no_limite_aceito": true,
+        "linha_receptor_len_divergente": "rejeitada (None)"
+      }
+    },
+    "TP04": {
+      "condicao_de_entrada": "100 primeiros bytes de um quadro válido, silêncio maior que o timeout configurado e, em seguida, um novo quadro válido completo.",
+      "resultado_esperado": "Descarte do quadro parcial e recuperação da sincronização.",
+      "situacao": "aprovado",
+      "mensagem": "",
+      "teste": "test_tp01_tp05.TP04QuadroIncompletoETimeout.test_tp04_quadro_parcial_e_descartado_e_sincronismo_recuperado",
+      "observado": {
+        "timeout_configurado_s": 1.5,
+        "bytes_parciais_enviados": 100,
+        "silencio_aplicado_s": 1.6,
+        "quadros_recuperados": [
+          11
+        ],
+        "framing_errors": 1,
+        "crc_errors": 0,
+        "controle_sem_silencio_quadros": 0,
+        "controle_sem_silencio_crc_errors": 1
+      }
+    },
+    "TP05": {
+      "condicao_de_entrada": "Payload schema 3 válido com NaN, +inf e -inf em campos elétricos, térmicos, GPS, IMU, SoC, motor e 5 V; também schema 1.",
+      "resultado_esperado": "Valores não finitos não apresentados como medições válidas (None/null), JSON sem NaN/Infinity.",
+      "situacao": "aprovado",
+      "mensagem": "",
+      "teste": "test_tp01_tp05.TP05ValoresNaoFinitos.test_tp05_nan_e_infinito_viram_none_e_json_estrito",
+      "observado": {
+        "campos_nao_finitos_testados": 17,
+        "campos_convertidos_para_None": 17,
+        "json_estrito_ok": true,
+        "ocorrencias_NaN_Infinity_no_json": 0,
+        "ponto_de_trilha_com_gps_nao_finito": null,
+        "gps_valid_informado_pelo_payload": true,
+        "schema_legado_power_none": true
+      }
+    },
+    "COMPLEMENTAR": {
+      "condicao_de_entrada": "Payload schema 3 completo com valores sintéticos em todos os blocos, pela cadeia quadro binário -> FrameDecoder -> decodificação e pela linha REV_B_FRAME.",
+      "resultado_esperado": "Todos os campos recuperados nos offsets corretos.",
+      "situacao": "aprovado",
+      "mensagem": "",
+      "teste": "test_complementar_schema3.VerificacaoComplementarSchema3.test_complementar_schema3_completo_pela_cadeia_binaria_e_texto",
+      "observado": {
+        "esquemas_reconhecidos": "1 (32 B), 2 (188 B), 3 (240 B)",
+        "esquema_verificado": 3,
+        "tamanho_payload": 240,
+        "blocos_conferidos": "elétrico (4 canais), térmico (10), inercial (IMU), navegação (GPS), SoC, motor, 5 V, flags",
+        "caminhos": "quadro binário + linha REV_B_FRAME + DashboardState",
+        "rssi_snr_linha": [
+          -94,
+          6.5
+        ]
+      }
+    }
+  },
+  "resumo": {
+    "suites_originais": {
+      "executados": 48,
+      "aprovados": 48,
+      "falhas": 0,
+      "erros": 0,
+      "pulados": 0
+    },
+    "tp01_tp05": {
+      "executados": 5,
+      "aprovados": 5,
+      "falhas": 0,
+      "erros": 0,
+      "nao_executados": 0
+    },
+    "complementar": {
+      "executados": 1,
+      "aprovados": 1,
+      "falhas": 0,
+      "erros": 0,
+      "nao_executados": 0
+    },
+    "casos_tcc": {
+      "executados": 6,
+      "aprovados": 6,
+      "falhas": 0,
+      "erros": 0,
+      "nao_executados": 0
+    },
+    "total_geral": {
+      "executados": 54,
+      "aprovados": 54,
+      "falhas": 0,
+      "erros": 0,
+      "nao_executados": 0
+    },
+    "resultado_final": "APROVADO"
+  }
+}

@@ -1,0 +1,4 @@
+# Dependências do web_dash/webserver.py usadas na verificação (mesmas versões do ambiente do projeto).
+flask==3.1.3
+flask-socketio==5.6.1
+pyserial==3.5

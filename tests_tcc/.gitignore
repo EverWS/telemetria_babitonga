@@ -1,0 +1,3 @@
+# Ambiente virtual local da verificação (não versionar)
+.venv/
+__pycache__/

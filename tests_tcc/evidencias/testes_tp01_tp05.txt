@@ -1,0 +1,17 @@
+==============================================================================
+TESTES OBRIGATÓRIOS TP01–TP05
+Executado em: 2026-12-01T18:37:17-03:00
+Python: C:\Projetos\telemetria\tests_tcc\.venv\Scripts\python.exe
+==============================================================================
+test_tp01_quadro_valido_e_aceito (test_tp01_tp05.TP01QuadroValido.test_tp01_quadro_valido_e_aceito) ... ok
+test_tp02_byte_do_payload_alterado_e_rejeitado (test_tp01_tp05.TP02CrcIncorreto.test_tp02_byte_do_payload_alterado_e_rejeitado) ... ok
+test_tp03_comprimento_acima_do_limite_e_rejeitado (test_tp01_tp05.TP03ComprimentoInvalido.test_tp03_comprimento_acima_do_limite_e_rejeitado) ... ok
+test_tp04_quadro_parcial_e_descartado_e_sincronismo_recuperado (test_tp01_tp05.TP04QuadroIncompletoETimeout.test_tp04_quadro_parcial_e_descartado_e_sincronismo_recuperado) ... ok
+test_tp05_nan_e_infinito_viram_none_e_json_estrito (test_tp01_tp05.TP05ValoresNaoFinitos.test_tp05_nan_e_infinito_viram_none_e_json_estrito) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.010s
+
+OK
+
+Total executado: 5 | falhas: 0 | erros: 0 | pulados: 0

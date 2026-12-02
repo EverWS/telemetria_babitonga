@@ -1,0 +1,78 @@
+==============================================================================
+SUÍTES ORIGINAIS — demais pastas (testes host-side de contrato)
+Executado em: 2026-12-01T18:37:15-03:00
+Python: C:\Projetos\telemetria\tests_tcc\.venv\Scripts\python.exe
+==============================================================================
+
+--- Datalogger ---
+Comando: C:\Projetos\telemetria\tests_tcc\.venv\Scripts\python.exe -m unittest discover -s Datalogger/tests -v
+Código de saída: 0
+test_acs712_ratiometric_conversion (test_rev_b_contracts.RevBContractsTest.test_acs712_ratiometric_conversion) ... ok
+test_csv_schema_two_has_six_nodes_and_new_columns (test_rev_b_contracts.RevBContractsTest.test_csv_schema_two_has_six_nodes_and_new_columns) ... ok
+test_flow_age_tolerates_pulse_after_sample_time (test_rev_b_contracts.RevBContractsTest.test_flow_age_tolerates_pulse_after_sample_time) ... ok
+test_flow_formula (test_rev_b_contracts.RevBContractsTest.test_flow_formula) ... ok
+test_frame_crc_accepts_valid_and_rejects_mutation (test_rev_b_contracts.RevBContractsTest.test_frame_crc_accepts_valid_and_rejects_mutation) ... ok
+test_gps_rmc_speed_and_course_never_zero_fill (test_rev_b_contracts.RevBContractsTest.test_gps_rmc_speed_and_course_never_zero_fill) ... ok
+test_ina226_is_low_side_with_external_shunt_and_long_average (test_rev_b_contracts.RevBContractsTest.test_ina226_is_low_side_with_external_shunt_and_long_average) ... ok
+test_pinmap_has_exclusive_rev_b_values (test_rev_b_contracts.RevBContractsTest.test_pinmap_has_exclusive_rev_b_values) ... ok
+test_power_is_not_calculated_for_invalid_pair (test_rev_b_contracts.RevBContractsTest.test_power_is_not_calculated_for_invalid_pair) ... ok
+test_rev_b_adc_channel_map (test_rev_b_contracts.RevBContractsTest.test_rev_b_adc_channel_map) ... ok
+test_rev_b_dashboard_payload_is_bounded_and_versioned (test_rev_b_contracts.RevBContractsTest.test_rev_b_dashboard_payload_is_bounded_and_versioned) ... ok
+test_rev_b_is_the_only_datalogger_path (test_rev_b_contracts.RevBContractsTest.test_rev_b_is_the_only_datalogger_path) ... ok
+test_sd_uses_pio_spi_and_spi0_is_left_for_the_lcd (test_rev_b_contracts.RevBContractsTest.test_sd_uses_pio_spi_and_spi0_is_left_for_the_lcd) ... ok
+test_soc_rest_voltage_table_interpolation (test_rev_b_contracts.RevBContractsTest.test_soc_rest_voltage_table_interpolation) ... ok
+test_specs_preserve_nan_and_low_side_constraints (test_rev_b_contracts.RevBContractsTest.test_specs_preserve_nan_and_low_side_constraints) ... ok
+test_telemetry_reaches_c3_and_sd_failures_are_observable (test_rev_b_contracts.RevBContractsTest.test_telemetry_reaches_c3_and_sd_failures_are_observable) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.009s
+
+OK
+
+
+--- TransmiterLoRa ---
+Comando: C:\Projetos\telemetria\tests_tcc\.venv\Scripts\python.exe -m unittest discover -s TransmiterLoRa/tests -v
+Código de saída: 0
+test_queue_and_integrity_guards_exist (test_transmitter_contract.TransmitterContractTest.test_queue_and_integrity_guards_exist) ... ok
+test_sequence_filter_resyncs_after_rp2040_reboot (test_transmitter_contract.TransmitterContractTest.test_sequence_filter_resyncs_after_rp2040_reboot) ... ok
+test_telemetry_path_has_no_i2c_or_blocking_delay (test_transmitter_contract.TransmitterContractTest.test_telemetry_path_has_no_i2c_or_blocking_delay) ... ok
+test_uart_pins_and_baud_are_rev_b_selection (test_transmitter_contract.TransmitterContractTest.test_uart_pins_and_baud_are_rev_b_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.002s
+
+OK
+
+
+--- ReceiverLoRa ---
+Comando: C:\Projetos\telemetria\tests_tcc\.venv\Scripts\python.exe -m unittest discover -s ReceiverLoRa/tests -v
+Código de saída: 0
+test_all_frame_copies_share_max_payload_and_web_dash_matches (test_receiver_contract.ReceiverContractTests.test_all_frame_copies_share_max_payload_and_web_dash_matches) ... ok
+test_frame_contract_and_bounded_payload (test_receiver_contract.ReceiverContractTests.test_frame_contract_and_bounded_payload) ... ok
+test_invalid_packets_do_not_reach_publisher (test_receiver_contract.ReceiverContractTests.test_invalid_packets_do_not_reach_publisher) ... ok
+test_lora_link_parameters_are_pinned_and_identical (test_receiver_contract.ReceiverContractTests.test_lora_link_parameters_are_pinned_and_identical)
+ADR-007: SF7/BW125/CR4-5/17 dBm/915,0 MHz fixados nos dois rádios. ... ok
+test_loss_and_radio_quality_are_serialized (test_receiver_contract.ReceiverContractTests.test_loss_and_radio_quality_are_serialized) ... ok
+test_receiver_has_no_sensor_or_blocking_loop (test_receiver_contract.ReceiverContractTests.test_receiver_has_no_sensor_or_blocking_loop) ... ok
+test_sequence_filter_resyncs_after_rp2040_reboot (test_receiver_contract.ReceiverContractTests.test_sequence_filter_resyncs_after_rp2040_reboot) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.005s
+
+OK
+
+
+--- DashboardAntenna ---
+Comando: C:\Projetos\telemetria\tests_tcc\.venv\Scripts\python.exe -m unittest discover -s DashboardAntenna/tests -v
+Código de saída: 0
+test_ble_contract_and_no_can (test_dashboard_contract.DashboardContractTests.test_ble_contract_and_no_can) ... ok
+test_ble_writes_are_handed_to_loop_and_mtu_fits_frame (test_dashboard_contract.DashboardContractTests.test_ble_writes_are_handed_to_loop_and_mtu_fits_frame) ... ok
+test_control_and_config_validation (test_dashboard_contract.DashboardContractTests.test_control_and_config_validation) ... ok
+test_nonblocking_bounded_queues_and_finite_retries (test_dashboard_contract.DashboardContractTests.test_nonblocking_bounded_queues_and_finite_retries) ... ok
+test_rev_b_build_and_uart_selection (test_dashboard_contract.DashboardContractTests.test_rev_b_build_and_uart_selection) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+
